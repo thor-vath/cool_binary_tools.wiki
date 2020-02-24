@@ -8,3 +8,8 @@ The following PowerShell one-liner will loop through a directory and run Get-PES
 ```
 Get-ChildItem 'C:\Program Files (x86)\Example_App\' | foreach-object { $binary = $_.fullname | Select-String -pattern 'exe$|dll$'; if (-Not [string]::IsNullOrEmpty($binary)){echo "Analyzing $binary ..."; measure-command { Get-PESecurity -file $binary | export-csv -encoding ASCII -append -notypeinformation -path "C:\users\ExampleUser\desktop\pesecurity_output.csv" }}}
 ```
+
+## Show file attributes for all files and save as .csv:
+```
+get-childitem "c:\stuff\" | foreach-object { get-command $_.FullName | export.csv -encoding ASCII -append -notypeinformation -path "c:\users\example\desktop\fileattributes_output.csv" }
+```
