@@ -16,3 +16,8 @@ get-childitem "c:\stuff\" | foreach-object { get-command $_.FullName | export.cs
 
 ## Search a directory of files a string:
 `select-string -path "c:\stuff\*" -pattern '<\?xml'`
+
+## List ACLs on file objects
+```
+$myacl = get-acl -path c:\users\tester\test.exe; write-host ($myacl.access | format-table | out-string)
+```
