@@ -104,3 +104,7 @@ A thread specifier can be added before many other commands.
 You can add the `~e` syntax for a *thread-specific command* before many commands and extension commands. This causes the command to be executed with respect to the specified thread. This is especially useful if you want to apply a command to more than one thread.  
 
 For example,`~*e !gle` will execute the `!gle` extension command for *every* thread that is being debugged.
+
+## Display Memory
+
+The `d*` command displays contents of memory in a given range.
