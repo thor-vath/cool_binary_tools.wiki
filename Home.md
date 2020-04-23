@@ -11,7 +11,7 @@ Get-ChildItem 'C:\Program Files (x86)\Example_App\' | foreach-object { $binary =
 
 ## Show file attributes for all files and save as .csv:
 ```
-get-childitem "c:\stuff\" | foreach-object { get-command $_.FullName | export.csv -encoding ASCII -append -notypeinformation -path "c:\users\example\desktop\fileattributes_output.csv" }
+Get-ChildItem "c:\stuff\" | ForEach-Object { Get-ACL $_.FullName | Export-CSV -encoding ASCII -append -notypeinformation -path "c:\users\example\desktop\fileattributes_output.csv" }
 ```
 
 ## Search a directory of files a string:
